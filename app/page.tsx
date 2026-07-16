@@ -37,8 +37,8 @@ export default function Home() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-slate-900">Dashboard</h1>
-        <p className="text-slate-600">Welcome back! Here&apos;s your financial and vehicle status.</p>
+        <h1 className="text-5xl font-semibold text-on-surface tracking-[-0.02em]">Dashboard</h1>
+        <p className="text-on-surface-variant mt-2">Welcome back! Here&apos;s your financial and vehicle status.</p>
       </div>
 
       {/* Stats Grid */}
@@ -47,27 +47,24 @@ export default function Home() {
           title="Total Expenses (Month)"
           value={expenseStats?.total ? `Rp ${expenseStats.total.toLocaleString('id-ID')}` : 'Loading...'}
           icon={<TrendingUp className="w-6 h-6" />}
-          color="bg-blue-50"
         />
         <StatCard
           title="Vehicle Status"
           value={vehicleStatus?.remaining_km ? `${vehicleStatus.remaining_km} KM` : 'Loading...'}
           icon={<Car className="w-6 h-6" />}
-          color="bg-green-50"
           subtitle={vehicleStatus?.status}
         />
         <StatCard
           title="Upcoming Matches"
           value={matchCount.toString()}
           icon={<Zap className="w-6 h-6" />}
-          color="bg-orange-50"
         />
       </div>
 
       {/* Recent Expenses */}
-      <div className="bg-white rounded-lg shadow">
-        <div className="p-6 border-b border-slate-200">
-          <h2 className="text-lg font-semibold text-slate-900">Recent Expenses</h2>
+      <div className="bg-surface-container border border-outline-variant rounded-lg">
+        <div className="p-6 border-b border-outline-variant">
+          <h2 className="text-2xl font-semibold text-on-surface">Recent Expenses</h2>
         </div>
         <RecentExpenses />
       </div>

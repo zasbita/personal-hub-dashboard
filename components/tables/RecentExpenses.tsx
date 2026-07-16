@@ -22,32 +22,32 @@ export default function RecentExpenses() {
     fetchExpenses()
   }, [])
 
-  if (loading) return <div className="p-6 text-center">Loading...</div>
+  if (loading) return <div className="p-6 text-center text-on-surface-variant">Loading...</div>
 
   if (expenses.length === 0) {
-    return <div className="p-6 text-center text-slate-600">No expenses found</div>
+    return <div className="p-6 text-center text-on-surface-variant">No expenses found</div>
   }
 
   return (
     <div className="overflow-x-auto">
       <table className="w-full">
         <thead>
-          <tr className="border-b border-slate-200">
-            <th className="text-left px-6 py-3 text-sm font-semibold text-slate-700">Date</th>
-            <th className="text-left px-6 py-3 text-sm font-semibold text-slate-700">Description</th>
-            <th className="text-left px-6 py-3 text-sm font-semibold text-slate-700">Category</th>
-            <th className="text-right px-6 py-3 text-sm font-semibold text-slate-700">Amount</th>
+          <tr className="border-b border-outline-variant">
+            <th className="text-left px-6 py-3 text-sm font-semibold text-on-surface">Date</th>
+            <th className="text-left px-6 py-3 text-sm font-semibold text-on-surface">Description</th>
+            <th className="text-left px-6 py-3 text-sm font-semibold text-on-surface">Category</th>
+            <th className="text-right px-6 py-3 text-sm font-semibold text-on-surface">Amount</th>
           </tr>
         </thead>
         <tbody>
           {expenses.map((expense) => (
-            <tr key={expense.id} className="border-b border-slate-100 hover:bg-slate-50">
-              <td className="px-6 py-4 text-sm text-slate-600">
+            <tr key={expense.id} className="border-b border-outline-variant hover:bg-surface-container-high transition-colors">
+              <td className="px-6 py-4 text-sm text-on-surface-variant">
                 {new Date(expense.created_at).toLocaleDateString('id-ID')}
               </td>
-              <td className="px-6 py-4 text-sm text-slate-900 font-medium">{expense.description}</td>
-              <td className="px-6 py-4 text-sm text-slate-600">{expense.category || '-'}</td>
-              <td className="px-6 py-4 text-sm text-right text-slate-900 font-semibold">
+              <td className="px-6 py-4 text-sm text-on-surface font-medium">{expense.description}</td>
+              <td className="px-6 py-4 text-sm text-on-surface-variant">{expense.category || '-'}</td>
+              <td className="px-6 py-4 text-sm text-right text-primary font-semibold">
                 Rp {Number(expense.amount).toLocaleString('id-ID')}
               </td>
             </tr>

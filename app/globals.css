@@ -2,14 +2,59 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+
 * {
-  @apply border-slate-200;
+  @apply border-outline-variant;
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
-  @apply bg-slate-50;
+  @apply bg-surface text-on-surface;
 }
+
+/* Headline Typography */
+h1, h2, h3, h4, h5, h6 {
+  @apply font-sans;
+}
+
+h1 {
+  @apply text-5xl font-semibold tracking-[-0.02em] leading-tight;
+}
+
+h2 {
+  @apply text-3xl font-semibold tracking-[-0.02em] leading-tight;
+}
+
+h3 {
+  @apply text-2xl font-medium leading-relaxed;
+}
+
+/* Code/Label Typography */
+code, kbd, samp {
+  @apply font-mono text-sm font-medium tracking-widest;
+}
+
+/* Emerald Green Accents */
+a {
+  @apply text-primary hover:text-surface-bright transition-colors;
+}
+
+button {
+  @apply transition-colors;
+}
+
+/* Glassmorphism Cards */
+.card {
+  @apply bg-surface-container border border-outline-variant rounded-lg backdrop-blur-sm;
+}
+
+/* Focus States */
+input:focus, button:focus {
+  @apply outline-none ring-2 ring-primary ring-opacity-50;
+}
+

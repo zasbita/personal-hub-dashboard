@@ -16,9 +16,9 @@ export default function Sidebar() {
   const pathname = usePathname()
 
   return (
-    <aside className="w-64 bg-slate-900 text-white">
+    <aside className="w-64 bg-surface-container-low border-r border-outline-variant">
       <div className="p-6">
-        <h2 className="text-xl font-bold">SD</h2>
+        <h2 className="text-xl font-semibold text-primary">SD</h2>
       </div>
       <nav className="space-y-2 px-4">
         {navItems.map((item) => {
@@ -28,10 +28,10 @@ export default function Sidebar() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex items-center gap-3 px-4 py-2 rounded-lg transition-colors ${
+              className={`flex items-center gap-3 px-4 py-2 rounded text-sm font-medium transition-colors ${
                 isActive
-                  ? 'bg-teal-600 text-white'
-                  : 'text-slate-300 hover:bg-slate-800'
+                  ? 'bg-primary-container text-on-primary-container'
+                  : 'text-on-surface-variant hover:bg-surface-container'
               }`}
             >
               <Icon className="w-5 h-5" />
