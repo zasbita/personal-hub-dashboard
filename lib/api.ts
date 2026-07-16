@@ -49,15 +49,9 @@ export async function getUpcomingMatches() {
 // Get user preferences
 export async function getUserPreferences() {
   try {
-    const supabase = getSupabase()
-    const { data, error } = await supabase
-      .from('user_preferences')
-      .select('*')
-      .eq('user_id', OWNER_ID)
-      .order('created_at', { ascending: false })
-
-    if (error) throw error
-    return data || []
+    const res = await fetch('/api/preferences', { cache: 'no-store' })
+    if (!res.ok) return []
+    return res.json()
   } catch (error) {
     console.error('Error fetching preferences:', error)
     return []

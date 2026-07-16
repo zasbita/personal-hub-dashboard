@@ -25,7 +25,7 @@ export async function GET(request: NextRequest) {
     }
 
     // Redact sensitive info in response
-    const safe = data?.map(exp => ({
+    const safe = data?.map((exp: any) => ({
       ...exp,
       user_id: undefined, // Never expose user_id
     })) || []
