@@ -8,8 +8,8 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-geist-sans' })
 const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains-mono' })
 
 export const metadata: Metadata = {
-  title: 'Serene Darwin Dashboard',
-  description: 'Admin dashboard for expense, vehicle, and sports tracking',
+  title: 'Personal Hub Dashboard',
+  description: 'Personal hub for expense, vehicle, and sports tracking',
 }
 
 export default function RootLayout({
