@@ -45,41 +45,40 @@ export default function Home() {
         </p>
       </div>
 
-      {/* Stats Grid */}
+      {/* Stats Grid - Responsive: 1 col mobile, 2 tablet, 3 desktop */}
       <section className="space-y-6 animate-fadeIn" style={{ animationDelay: '100ms' }}>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           <StatCard
             title="Total Expenses (Month)"
             value={expenseStats ? `Rp ${expenseStats.total.toLocaleString('id-ID')}` : 'Rp 0'}
-            icon={<TrendingUp className="w-8 h-8" />}
+            icon={<TrendingUp className="w-6 h-6 md:w-8 md:h-8" />}
           />
           <StatCard
             title="Vehicle Status"
             value={vehicleStatus ? `${vehicleStatus.remaining_km} KM` : '0 KM'}
-            icon={<Car className="w-8 h-8" />}
+            icon={<Car className="w-6 h-6 md:w-8 md:h-8" />}
             subtitle={vehicleStatus?.status || 'No data'}
           />
           <StatCard
             title="Upcoming Matches"
             value={matchCount.toString()}
-            icon={<Zap className="w-8 h-8" />}
+            icon={<Zap className="w-6 h-6 md:w-8 md:h-8" />}
           />
         </div>
       </section>
 
-      {/* Recent Expenses */}
+      {/* Recent Expenses - Responsive padding */}
       <section className="space-y-6 animate-fadeIn" style={{ animationDelay: '200ms' }}>
         <div>
-          <h2 className="text-3xl font-semibold text-on-surface tracking-[-0.02em] leading-[1.2]">
+          <h2 className="text-2xl md:text-3xl font-semibold text-on-surface tracking-[-0.02em]">
             Recent Expenses
           </h2>
-          <p className="text-on-surface-variant mt-2">Your latest transactions</p>
+          <p className="text-on-surface-variant mt-1 text-sm md:text-base">Your latest transactions</p>
         </div>
         
         <div className="bg-surface-container border border-outline-variant/20 rounded-lg 
-          backdrop-blur-md transition-all duration-300 
-          hover:border-outline-variant/40 hover:shadow-xl hover:shadow-primary/5">
-          <div className="p-8 border-b border-outline-variant/10">
+          backdrop-blur-md transition-all duration-300">
+          <div className="p-4 md:p-8 border-b border-outline-variant/10">
             <RecentExpenses />
           </div>
         </div>
