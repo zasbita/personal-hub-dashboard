@@ -38,10 +38,16 @@ npm install
 Create `.env.local` file (copy from `.env.example`):
 
 ```bash
-NEXT_PUBLIC_SUPABASE_URL=https://mqgagjstasqoxtqjjwpa.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_L_f2zz1NX0jO8nfUTlTn1A_FfXTkLDX
-NEXT_PUBLIC_OWNER_ID=811031481
+# Get these from your Supabase Dashboard → Settings → API
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_your_key_here
+NEXT_PUBLIC_OWNER_ID=your_telegram_id
 ```
+
+**⚠️ Security:**
+- Never commit `.env.local` (already in `.gitignore`)
+- Anon keys are safe to expose (tied to RLS policies)
+- For production, use Vercel Environment Variables (see step 3 below)
 
 ### 4. Run Development Server
 
