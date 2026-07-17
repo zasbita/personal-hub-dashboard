@@ -22,9 +22,9 @@ export default function StatCard({ title, value, icon, color, subtitle }: StatCa
         <div className="space-y-1 flex-1">
           <p className="text-sm font-medium text-on-surface-variant group-hover:text-on-surface 
             transition-colors duration-200">{title}</p>
-          <p className="text-3xl font-semibold text-primary tracking-tight group-hover:text-surface-bright 
-            transition-colors duration-200">{value}</p>
-          {subtitle && <p className="text-xs text-on-surface-variant mt-2">{subtitle}</p>}
+          <p className="text-3xl font-semibold text-primary tracking-tight 
+            group-hover:text-surface-tint transition-colors duration-200">{value}</p>
+          {subtitle && <p className="text-xs text-on-surface-variant group-hover:text-on-surface-variant mt-2">{subtitle}</p>}
         </div>
         <div className="text-primary opacity-20 group-hover:opacity-40 transition-opacity duration-300
           transform group-hover:scale-110 group-hover:-rotate-12">

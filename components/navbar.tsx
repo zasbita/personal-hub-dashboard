@@ -16,7 +16,7 @@ export default function Navbar() {
           Refresh
         </button>
         <button className="px-4 py-2 text-sm font-semibold bg-primary-container text-on-primary-container 
-          rounded hover:bg-primary transition-all duration-200
+          rounded hover:bg-primary hover:text-on-primary transition-all duration-200
           hover:shadow-lg hover:shadow-primary/20 active:scale-95">
           Settings
         </button>

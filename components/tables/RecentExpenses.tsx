@@ -32,7 +32,7 @@ export default function RecentExpenses() {
     <div className="overflow-x-auto">
       <table className="w-full">
         <thead>
-          <tr className="border-b border-outline-variant">
+          <tr className="border-b border-outline-variant/10">
             <th className="text-left px-6 py-3 text-sm font-semibold text-on-surface">Date</th>
             <th className="text-left px-6 py-3 text-sm font-semibold text-on-surface">Description</th>
             <th className="text-left px-6 py-3 text-sm font-semibold text-on-surface">Category</th>
@@ -41,13 +41,17 @@ export default function RecentExpenses() {
         </thead>
         <tbody>
           {expenses.map((expense) => (
-            <tr key={expense.id} className="border-b border-outline-variant hover:bg-surface-container-high transition-colors">
-              <td className="px-6 py-4 text-sm text-on-surface-variant">
+            <tr key={expense.id} className="border-b border-outline-variant/10 hover:bg-surface-container-high 
+              transition-all duration-200 group">
+              <td className="px-6 py-4 text-sm text-on-surface-variant group-hover:text-on-surface 
+                transition-colors duration-200">
                 {new Date(expense.created_at).toLocaleDateString('id-ID')}
               </td>
               <td className="px-6 py-4 text-sm text-on-surface font-medium">{expense.description}</td>
-              <td className="px-6 py-4 text-sm text-on-surface-variant">{expense.category || '-'}</td>
-              <td className="px-6 py-4 text-sm text-right text-primary font-semibold">
+              <td className="px-6 py-4 text-sm text-on-surface-variant group-hover:text-on-surface 
+                transition-colors duration-200">{expense.category || '-'}</td>
+              <td className="px-6 py-4 text-sm text-right text-surface-tint font-semibold 
+                group-hover:text-primary transition-colors duration-200">
                 Rp {Number(expense.amount).toLocaleString('id-ID')}
               </td>
             </tr>
