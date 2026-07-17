@@ -34,40 +34,75 @@ export default function Home() {
   }, [])
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div>
-        <h1 className="text-5xl font-semibold text-on-surface tracking-[-0.02em]">Dashboard</h1>
-        <p className="text-on-surface-variant mt-2">Welcome back! Here&apos;s your financial and vehicle status.</p>
+    <div className="space-y-20 max-w-6xl mx-auto">
+      {/* Header Section */}
+      <div className="space-y-3 animate-fadeIn">
+        <h1 className="text-5xl font-semibold text-on-surface tracking-[-0.02em] leading-[1.1]">
+          Dashboard
+        </h1>
+        <p className="text-lg text-on-surface-variant max-w-2xl leading-relaxed">
+          Welcome back! Here&apos;s your financial and vehicle status at a glance.
+        </p>
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <StatCard
-          title="Total Expenses (Month)"
-          value={expenseStats?.total ? `Rp ${expenseStats.total.toLocaleString('id-ID')}` : 'Loading...'}
-          icon={<TrendingUp className="w-6 h-6" />}
-        />
-        <StatCard
-          title="Vehicle Status"
-          value={vehicleStatus?.remaining_km ? `${vehicleStatus.remaining_km} KM` : 'Loading...'}
-          icon={<Car className="w-6 h-6" />}
-          subtitle={vehicleStatus?.status}
-        />
-        <StatCard
-          title="Upcoming Matches"
-          value={matchCount.toString()}
-          icon={<Zap className="w-6 h-6" />}
-        />
-      </div>
+      <section className="space-y-6 animate-fadeIn" style={{ animationDelay: '100ms' }}>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <StatCard
+            title="Total Expenses (Month)"
+            value={expenseStats?.total ? `Rp ${expenseStats.total.toLocaleString('id-ID')}` : 'Loading...'}
+            icon={<TrendingUp className="w-8 h-8" />}
+          />
+          <StatCard
+            title="Vehicle Status"
+            value={vehicleStatus?.remaining_km ? `${vehicleStatus.remaining_km} KM` : 'Loading...'}
+            icon={<Car className="w-8 h-8" />}
+            subtitle={vehicleStatus?.status}
+          />
+          <StatCard
+            title="Upcoming Matches"
+            value={matchCount.toString()}
+            icon={<Zap className="w-8 h-8" />}
+          />
+        </div>
+      </section>
 
       {/* Recent Expenses */}
-      <div className="bg-surface-container border border-outline-variant rounded-lg">
-        <div className="p-6 border-b border-outline-variant">
-          <h2 className="text-2xl font-semibold text-on-surface">Recent Expenses</h2>
+      <section className="space-y-6 animate-fadeIn" style={{ animationDelay: '200ms' }}>
+        <div>
+          <h2 className="text-3xl font-semibold text-on-surface tracking-[-0.02em] leading-[1.2]">
+            Recent Expenses
+          </h2>
+          <p className="text-on-surface-variant mt-2">Your latest transactions</p>
         </div>
-        <RecentExpenses />
-      </div>
+        
+        <div className="bg-surface-container border border-outline-variant/20 rounded-lg 
+          backdrop-blur-md transition-all duration-300 
+          hover:border-outline-variant/40 hover:shadow-xl hover:shadow-primary/5">
+          <div className="p-8 border-b border-outline-variant/10">
+            <RecentExpenses />
+          </div>
+        </div>
+      </section>
     </div>
   )
 }
+
+/* Add fade-in animation */
+const style = `
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fadeIn {
+    animation: fadeIn 500ms ease-out forwards;
+    opacity: 0;
+  }
+`
