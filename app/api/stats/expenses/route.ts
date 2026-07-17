@@ -23,6 +23,6 @@ export async function GET() {
     })
   } catch (error) {
     console.error('API Error:', error)
-    return NextResponse.json({ total: 0, count: 0 })
+    return NextResponse.json({ total: 0, count: 0 }, { status: 200 })
   }
 }

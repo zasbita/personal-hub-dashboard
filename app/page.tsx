@@ -50,14 +50,14 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <StatCard
             title="Total Expenses (Month)"
-            value={expenseStats?.total ? `Rp ${expenseStats.total.toLocaleString('id-ID')}` : 'Loading...'}
+            value={expenseStats ? `Rp ${expenseStats.total.toLocaleString('id-ID')}` : 'Rp 0'}
             icon={<TrendingUp className="w-8 h-8" />}
           />
           <StatCard
             title="Vehicle Status"
-            value={vehicleStatus?.remaining_km ? `${vehicleStatus.remaining_km} KM` : 'Loading...'}
+            value={vehicleStatus ? `${vehicleStatus.remaining_km} KM` : '0 KM'}
             icon={<Car className="w-8 h-8" />}
-            subtitle={vehicleStatus?.status}
+            subtitle={vehicleStatus?.status || 'No data'}
           />
           <StatCard
             title="Upcoming Matches"
