@@ -1,28 +1,20 @@
-import { getSupabase } from '@/lib/supabase'
+import { listExpenses } from '@/lib/sheets'
 import { NextResponse } from 'next/server'
-
-const OWNER_ID = 811031481
 
 export async function GET() {
   try {
-    const supabase = getSupabase()
-    const { data, error } = await supabase
-      .from('expenses')
-      .select('amount')
-      .eq('user_id', OWNER_ID)
-      .gte('created_at', new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString())
+    const expenses = await listExpenses()
+    const now = new Date()
+    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1)
 
-    if (error) {
-      console.error('DB Error:', error.code)
-      return NextResponse.json({ total: 0, count: 0 })
-    }
+    const thisMonth = expenses.filter(e => new Date(e.date) >= monthStart)
+    const total = thisMonth.reduce((sum, e) => sum + e.amount, 0)
 
-    const total = data?.reduce((sum: number, exp: any) => sum + Number(exp.amount), 0) || 0
-    return NextResponse.json({ total, count: data?.length || 0 }, {
-      headers: { 'Cache-Control': 'private, max-age=300' },
+    return NextResponse.json({ total, count: thisMonth.length }, {
+      headers: { 'Cache-Control': 'private, max-age=60' },
     })
   } catch (error) {
-    console.error('API Error:', error)
+    console.error('Sheets API Error:', error)
     return NextResponse.json({ total: 0, count: 0 }, { status: 200 })
   }
 }

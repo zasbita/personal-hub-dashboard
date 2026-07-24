@@ -57,3 +57,46 @@ export async function getUserPreferences() {
     return []
   }
 }
+
+// Expense mutations
+export async function updateExpense(id: string, updates: { description?: string; amount?: number; category?: string }) {
+  const res = await fetch(`/api/expenses/${id}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(updates),
+  })
+  if (!res.ok) throw new Error('Failed to update expense')
+  return res.json()
+}
+
+export async function deleteExpense(id: string) {
+  const res = await fetch(`/api/expenses/${id}`, { method: 'DELETE' })
+  if (!res.ok) throw new Error('Failed to delete expense')
+}
+
+// Vehicle mutation
+export async function updateVehicle(updates: { last_km?: number; next_service_km?: number }) {
+  const res = await fetch('/api/vehicle', {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(updates),
+  })
+  if (!res.ok) throw new Error('Failed to update vehicle')
+  return res.json()
+}
+
+// Preference mutations
+export async function updatePreference(id: string, notification_enabled: boolean) {
+  const res = await fetch(`/api/preferences/${id}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ notification_enabled }),
+  })
+  if (!res.ok) throw new Error('Failed to update preference')
+  return res.json()
+}
+
+export async function deletePreference(id: string) {
+  const res = await fetch(`/api/preferences/${id}`, { method: 'DELETE' })
+  if (!res.ok) throw new Error('Failed to delete preference')
+}

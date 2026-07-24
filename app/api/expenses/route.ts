@@ -1,42 +1,20 @@
-import { getSupabase } from '@/lib/supabase'
-import { NextRequest, NextResponse } from 'next/server'
+import { listExpenses } from '@/lib/sheets'
+import { requireUser } from '@/lib/auth-server'
+import { NextResponse } from 'next/server'
 
-const OWNER_ID = 811031481
+export async function GET(request: Request) {
+  const user = await requireUser()
+  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
-export async function GET(request: NextRequest) {
   try {
-    // Validate request origin
-    const origin = request.headers.get('origin')
-    if (origin && !origin.includes('localhost') && !origin.includes(process.env.NEXT_PUBLIC_APP_URL || '')) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-
-    const supabase = getSupabase()
-    const { data, error } = await supabase
-      .from('expenses')
-      .select('id,description,amount,category,created_at')
-      .eq('user_id', OWNER_ID)
-      .order('created_at', { ascending: false })
-      .limit(10)
-
-    if (error) {
-      console.error('DB Error:', error.code)
-      return NextResponse.json({ error: 'Failed to fetch data' }, { status: 500 })
-    }
-
-    // Redact sensitive info in response
-    const safe = data?.map((exp: any) => ({
-      ...exp,
-      user_id: undefined, // Never expose user_id
-    })) || []
-
-    return NextResponse.json(safe, {
-      headers: {
-        'Cache-Control': 'private, max-age=60',
-      },
-    })
+    const url = new URL(request.url)
+    const limit = Math.min(parseInt(url.searchParams.get('limit') || '50'), 100)
+    const expenses = await listExpenses()
+    // Sort descending by date
+    const sorted = expenses.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    return NextResponse.json(sorted.slice(0, limit))
   } catch (error) {
-    console.error('API Error:', error)
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 })
+    console.error('Sheets API Error:', error)
+    return NextResponse.json({ error: 'Failed to fetch expenses' }, { status: 500 })
   }
 }
