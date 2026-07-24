@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import StatCard from '@/components/cards/StatCard'
+import { StatCard, staggerDelay } from '@/components/cards/StatCard'
 import { getRecentExpenses, getExpenseStats, updateExpense, deleteExpense } from '@/lib/api'
 import { TrendingUp, Receipt, Pencil, Trash2, Check, X } from 'lucide-react'
 

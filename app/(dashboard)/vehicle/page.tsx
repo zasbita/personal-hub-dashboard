@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import StatCard from '@/components/cards/StatCard'
+import { StatCard, staggerDelay } from '@/components/cards/StatCard'
 import { getVehicleStatus, updateVehicle } from '@/lib/api'
 import { Car, Gauge, Wrench, Pencil, Check, X } from 'lucide-react'
 

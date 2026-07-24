@@ -1,10 +1,11 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import StatCard from '@/components/cards/StatCard'
+import { StatCard, staggerDelay } from '@/components/cards/StatCard'
 import RecentExpenses from '@/components/tables/RecentExpenses'
 import { getExpenseStats, getVehicleStatus, getUpcomingMatches } from '@/lib/api'
 import { TrendingUp, Car, Zap } from 'lucide-react'
+import { DashboardSkeleton } from '@/components/skeletons'
 
 export default function Home() {
   const [expenseStats, setExpenseStats] = useState<any>(null)
@@ -33,6 +34,8 @@ export default function Home() {
     fetchData()
   }, [])
 
+  if (loading) return <DashboardSkeleton />
+
   return (
     <div className="space-y-20 max-w-6xl mx-auto">
       {/* Header Section */}
@@ -52,17 +55,20 @@ export default function Home() {
             title="Total Expenses (Month)"
             value={expenseStats ? `Rp ${expenseStats.total.toLocaleString('id-ID')}` : 'Rp 0'}
             icon={<TrendingUp className="w-6 h-6 md:w-8 md:h-8" />}
+            delay={0}
           />
           <StatCard
             title="Vehicle Status"
             value={vehicleStatus ? `${vehicleStatus.remaining_km} KM` : '0 KM'}
             icon={<Car className="w-6 h-6 md:w-8 md:h-8" />}
             subtitle={vehicleStatus?.status || 'No data'}
+            delay={100}
           />
           <StatCard
             title="Upcoming Matches"
             value={matchCount.toString()}
             icon={<Zap className="w-6 h-6 md:w-8 md:h-8" />}
+            delay={200}
           />
         </div>
       </section>
@@ -75,8 +81,7 @@ export default function Home() {
           </h2>
           <p className="text-on-surface-variant mt-1 text-sm md:text-base">Your latest transactions</p>
         </div>
-        
-        <div className="bg-surface-container border border-outline-variant/20 rounded-lg 
+        <div className="bg-surface-container border border-outline-variant/20 rounded-lg
           backdrop-blur-md transition-all duration-300">
           <div className="p-4 md:p-8 border-b border-outline-variant/10">
             <RecentExpenses />
@@ -99,7 +104,7 @@ const style = `
       transform: translateY(0);
     }
   }
-  
+
   .animate-fadeIn {
     animation: fadeIn 500ms ease-out forwards;
     opacity: 0;
