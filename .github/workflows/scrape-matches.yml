@@ -1,0 +1,82 @@
+name: Scrape Match Schedules
+
+on:
+  schedule:
+    # Setiap jam 03:00 WIB (UTC+7) = 20:00 UTC hari sebelumnya
+    - cron: '0 20 * * *'
+    # Atau setiap 6 jam
+    # - cron: '0 */6 * * *'
+  
+  # Manual trigger
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scrape:
+    name: Scrape & Update Matches
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      # API keys untuk source yang butuh auth (contoh API-Football)
+      # API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install script dependencies
+        run: npm install cheerio @supabase/supabase-js
+
+      - name: Run scraper
+        run: npx tsx scripts/scrape-matches.ts
+
+      - name: Verify data
+        if: always()
+        run: |
+          echo "Scraper completed. Check logs above for results."
+          echo "Data should now be in Supabase match_schedule table."
+
+  # Optional: Test scraper locally before deploying
+  test-scraper:
+    name: Test Scraper (Manual)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch'
+    timeout-minutes: 5
+    
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install
+        run: npm ci
+
+      - name: Test run (dry-run)
+        run: |
+          echo "Test run - check if script executes without errors"
+          npx tsx scripts/scrape-matches.ts

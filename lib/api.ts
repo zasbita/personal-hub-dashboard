@@ -100,3 +100,21 @@ export async function deletePreference(id: string) {
   const res = await fetch(`/api/preferences/${id}`, { method: 'DELETE' })
   if (!res.ok) throw new Error('Failed to delete preference')
 }
+
+// Match mutations
+export async function createMatch(match: {
+  sport_type: string
+  entity_name: string
+  match_time: string
+  tournament?: string
+  home_team?: string
+  away_team?: string
+}) {
+  const res = await fetch('/api/matches', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(match),
+  })
+  if (!res.ok) throw new Error('Failed to create match')
+  return res.json()
+}
